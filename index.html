@@ -1,0 +1,1188 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080b18">
+<meta name="description" content="منصة CODEORA لتعلم البرمجة من الصفر عبر مسارات تفاعلية ودروس مشروحة ومشاريع عملية.">
+<title>CODEORA — حوّل فضولك إلى كود</title>
+
+<!-- =========================================================
+     [MONETAG] 1. كود تأكيد ملكية الموقع (Meta Tag)
+     الصق وسم <meta name="monetag" content="..."> هنا عند تفعيل الموقع
+     ========================================================= -->
+
+<!-- =========================================================
+     [MONETAG] 2. كود الإعلانات الذكي (MultiTag / Vignette / In-Page Push)
+     انسخ كود <script> من لوحة تحكم Monetag والصقه مباشرة قبل </head>
+     ========================================================= -->
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+:root {
+  --bg: #080b18;
+  --panel: #11172a;
+  --panel2: #151d34;
+  --text: #f5f7ff;
+  --muted: #9ba7c5;
+  --cyan: #54e6df;
+  --purple: #9c7bff;
+  --pink: #ff72b6;
+  --green: #38f2a4;
+  --amber: #ffbe5c;
+  --danger: #ff6b81;
+  --line: #26304c;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background:
+    radial-gradient(ellipse at 15% 0%, #18234b 0, transparent 34%),
+    radial-gradient(ellipse at 90% 22%, #241548 0, transparent 30%),
+    var(--bg);
+  color: var(--text);
+  font-family: 'Cairo', Arial, sans-serif;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+a { color: inherit; text-decoration: none; }
+button { font: inherit; cursor: pointer; border: 0; }
+.wrap { width: min(1160px, 92%); margin: auto; }
+
+/* Background Particles */
+#bgCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  opacity: .55;
+}
+header, main, footer { position: relative; z-index: 1; }
+
+/* Navigation */
+.nav {
+  height: 78px;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid #ffffff12;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: #080b18cc;
+  backdrop-filter: blur(18px);
+}
+.brand {
+  font: 700 25px 'Space Grotesk', sans-serif;
+  letter-spacing: 1px;
+  direction: ltr;
+}
+.brand span { color: var(--cyan); }
+.navlinks { display: flex; gap: 26px; color: #c1c9df; font-size: 14px; }
+.navlinks a:hover { color: var(--cyan); }
+
+/* Buttons & Click Effects */
+.navbtn, .primary {
+  background: linear-gradient(110deg, var(--cyan), #7ca6ff);
+  color: #07101d;
+  padding: 12px 21px;
+  border-radius: 13px;
+  font-weight: 900;
+  box-shadow: 0 8px 35px #54e6df30;
+  transition: transform .18s ease, box-shadow .2s ease;
+  position: relative;
+  overflow: hidden;
+}
+.navbtn:hover, .primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 40px #54e6df55;
+}
+.navbtn:active, .primary:active, .secondary:active, .choice:active, .tabbtn:active {
+  transform: scale(0.96);
+}
+.secondary {
+  border: 1px solid #ffffff25;
+  background: #ffffff08;
+  color: white;
+  padding: 12px 21px;
+  border-radius: 13px;
+  font-weight: 700;
+  transition: .2s;
+  position: relative;
+  overflow: hidden;
+}
+.secondary:hover {
+  border-color: var(--cyan);
+  background: #54e6df14;
+}
+
+/* Ripple & Sparks */
+.ripple {
+  position: absolute;
+  border-radius: 50%;
+  transform: scale(0);
+  animation: rippleAnim .6s linear;
+  background: rgba(255, 255, 255, .45);
+  pointer-events: none;
+}
+@keyframes rippleAnim {
+  to { transform: scale(4); opacity: 0; }
+}
+.spark {
+  position: fixed;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  animation: sparkFly .65s ease-out forwards;
+}
+@keyframes sparkFly {
+  0% { transform: translate(0, 0) scale(1); opacity: 1; }
+  100% { transform: translate(var(--dx), var(--dy)) scale(0); opacity: 0; }
+}
+
+/* Hero */
+.hero {
+  min-height: 610px;
+  display: grid;
+  grid-template-columns: 1.05fr .95fr;
+  align-items: center;
+  gap: 35px;
+  padding: 55px 0 65px;
+}
+.eyebrow {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  color: var(--cyan);
+  background: #54e6df12;
+  border: 1px solid #54e6df40;
+  padding: 7px 13px;
+  border-radius: 99px;
+  font-size: 13px;
+}
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--cyan);
+  box-shadow: 0 0 15px var(--cyan);
+  animation: pulse 2s infinite;
+}
+h1 {
+  font-size: clamp(39px, 6vw, 68px);
+  line-height: 1.2;
+  margin: 20px 0;
+  font-weight: 900;
+  letter-spacing: -1.5px;
+}
+h1 em {
+  font-style: normal;
+  background: linear-gradient(90deg, var(--cyan), #9e8aff, var(--pink));
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+.lead { font-size: 17px; line-height: 2; color: #b7c1d9; max-width: 590px; }
+.actions { display: flex; gap: 13px; flex-wrap: wrap; margin-top: 28px; }
+.stats { display: flex; gap: 28px; margin-top: 35px; }
+.stat b { font: 700 25px 'Space Grotesk'; display: block; color: var(--cyan); }
+.stat small { color: var(--muted); }
+
+/* Orb Visual */
+.visual { height: 420px; position: relative; display: grid; place-items: center; }
+.orb {
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #54e6df, #5267e8 45%, #8c42bd 72%, transparent 73%);
+  filter: drop-shadow(0 0 55px #6e7cff55);
+  animation: float 5s ease-in-out infinite;
+  position: relative;
+}
+.orb:before, .orb:after {
+  content: "";
+  position: absolute;
+  inset: -34px;
+  border: 1px solid #8e9cff55;
+  border-radius: 50%;
+  transform: rotateX(68deg) rotateZ(25deg);
+}
+.orb:after {
+  inset: -65px;
+  transform: rotateX(68deg) rotateZ(-35deg);
+  border-color: #54e6df55;
+}
+.orbcore {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font: 700 68px 'Space Grotesk';
+  color: #07101d;
+  text-shadow: 0 2px 10px #fff8;
+}
+.floatcard {
+  position: absolute;
+  background: #151d34e8;
+  border: 1px solid #ffffff20;
+  backdrop-filter: blur(14px);
+  padding: 13px 17px;
+  border-radius: 15px;
+  box-shadow: 0 20px 50px #0005;
+  animation: float 4s ease-in-out infinite;
+}
+.fc1 { top: 44px; right: 0; }
+.fc2 { bottom: 58px; left: 0; animation-delay: -2s; }
+.fc3 { top: 48%; left: 2%; animation-delay: -1s; }
+.floatcard b { color: var(--cyan); }
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  50% { transform: translateY(-16px) rotate(2deg); }
+}
+@keyframes pulse {
+  50% { box-shadow: 0 0 0 10px #54e6df12, 0 0 20px #54e6df; }
+}
+@keyframes reveal {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Sections & Cards */
+.section { padding: 65px 0; }
+.sectionhead { text-align: center; max-width: 720px; margin: 0 auto 35px; }
+.kicker { color: var(--cyan); font-size: 13px; font-weight: 800; letter-spacing: 1px; }
+.section h2 { font-size: clamp(28px, 4vw, 43px); margin: 9px 0 10px; }
+.sectionhead p { color: var(--muted); line-height: 1.9; }
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 17px; }
+.card {
+  background: linear-gradient(145deg, #151d34, #0e1426);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 22px;
+  transition: .3s;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+.card:hover {
+  transform: translateY(-7px);
+  border-color: #54e6df88;
+  box-shadow: 0 20px 45px #0004;
+}
+.iconbox {
+  width: 53px;
+  height: 53px;
+  border-radius: 15px;
+  display: grid;
+  place-items: center;
+  font: 700 21px 'Space Grotesk';
+  background: #54e6df18;
+  color: var(--cyan);
+  margin-bottom: 16px;
+}
+.card h3 { margin: 0 0 7px; font-size: 20px; }
+.card p { color: var(--muted); line-height: 1.8; font-size: 14px; }
+.tags { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 15px; }
+.tag { font-size: 11px; color: #c7d2ec; background: #ffffff0c; padding: 5px 9px; border-radius: 20px; }
+
+/* Wizard & Course Engine */
+.wizard {
+  background: linear-gradient(135deg, #151e39, #101629);
+  border: 1px solid #5c6b9c66;
+  border-radius: 26px;
+  padding: clamp(20px, 4vw, 38px);
+  box-shadow: 0 25px 70px #0005;
+}
+.progress { height: 6px; background: #ffffff14; border-radius: 10px; margin: 18px 0 28px; overflow: hidden; }
+.progress span { height: 100%; display: block; width: 25%; background: linear-gradient(90deg, var(--cyan), var(--purple)); transition: .4s; }
+.step { display: none; animation: reveal .4s; }
+.step.active { display: block; }
+.choices { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 20px 0; }
+.choice {
+  background: #ffffff08;
+  border: 1px solid #ffffff20;
+  color: white;
+  text-align: right;
+  padding: 16px;
+  border-radius: 14px;
+  transition: .2s;
+  position: relative;
+  overflow: hidden;
+}
+.choice:hover, .choice.selected { border-color: var(--cyan); background: #54e6df15; }
+.choice strong { display: block; font-size: 16px; }
+.choice small { color: var(--muted); }
+.wizardfoot { display: flex; justify-content: space-between; gap: 10px; margin-top: 22px; }
+.field {
+  width: 100%;
+  background: #080d1c;
+  border: 1px solid #34405e;
+  color: white;
+  padding: 13px;
+  border-radius: 12px;
+  margin: 10px 0;
+  font: inherit;
+}
+.field:focus { outline: none; border-color: var(--cyan); }
+
+/* Lesson Area */
+.lessonarea { display: none; margin-top: 30px; animation: reveal .5s; }
+.lessonarea.show { display: block; }
+.lessonbox {
+  background: #090e1d;
+  border: 1px solid #293553;
+  border-radius: 17px;
+  padding: 22px;
+  margin: 16px 0;
+}
+.roadmap { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 14px; }
+.road {
+  padding: 16px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: #ffffff06;
+}
+.road b { color: var(--cyan); font: 700 18px 'Space Grotesk'; }
+.road p { font-size: 13px; color: var(--muted); line-height: 1.7; margin: 6px 0 0; }
+
+/* Lesson Tabs */
+.tabs { display: flex; gap: 10px; flex-wrap: wrap; margin: 20px 0 12px; }
+.tabbtn {
+  background: #131b31;
+  color: #cbd5ee;
+  border: 1px solid #2c3858;
+  padding: 10px 18px;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 14px;
+  transition: .2s;
+  position: relative;
+  overflow: hidden;
+}
+.tabbtn.active, .tabbtn:hover {
+  background: linear-gradient(110deg, #54e6df24, #9c7bff24);
+  border-color: var(--cyan);
+  color: var(--cyan);
+}
+.codewrap { position: relative; margin: 14px 0; }
+.copybtn {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: #1b2542;
+  color: var(--cyan);
+  border: 1px solid #54e6df44;
+  padding: 5px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.copybtn:hover { background: var(--cyan); color: #07101d; }
+.code {
+  direction: ltr;
+  text-align: left;
+  white-space: pre-wrap;
+  background: #050914;
+  color: #9ff5d8;
+  border: 1px solid #1e2942;
+  border-radius: 12px;
+  padding: 20px;
+  padding-top: 42px;
+  font: 14px/1.8 'Courier New', monospace;
+  overflow: auto;
+}
+.explainlist { padding-right: 20px; margin: 12px 0; }
+.explainlist li { margin-bottom: 8px; color: #d1dbf3; line-height: 1.9; }
+.pitfall {
+  background: #ff6b8114;
+  border: 1px solid #ff6b8155;
+  border-right: 4px solid var(--danger);
+  border-radius: 12px;
+  padding: 14px 18px;
+  margin-top: 16px;
+  color: #ffd5dc;
+  font-size: 14px;
+  line-height: 1.85;
+}
+.pitfall strong { color: #ff8ea0; display: block; margin-bottom: 4px; }
+
+/* Monetag Ad Slots */
+.adslot {
+  border: 1px dashed #64708e;
+  background: #ffffff05;
+  border-radius: 16px;
+  padding: 20px;
+  text-align: center;
+  color: #8490aa;
+  font-size: 12px;
+  margin: 30px auto;
+  max-width: 850px;
+}
+.adslot strong { display: block; color: #b4c0d9; font-size: 13px; margin-bottom: 6px; }
+
+/* CTA & Footer */
+.cta {
+  background: linear-gradient(110deg, #1b3650, #251d49);
+  border: 1px solid #54e6df55;
+  border-radius: 24px;
+  padding: 36px;
+  text-align: center;
+}
+.cta p { color: #b7c1d9; }
+.footer {
+  padding: 35px 0;
+  border-top: 1px solid #ffffff12;
+  color: #8e9ab7;
+  font-size: 13px;
+  margin-top: 40px;
+}
+.footerrow { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+.toast {
+  position: fixed;
+  bottom: 22px;
+  left: 22px;
+  background: #18233d;
+  border: 1px solid #54e6df66;
+  color: #fff;
+  padding: 13px 18px;
+  border-radius: 12px;
+  opacity: 0;
+  transform: translateY(15px);
+  transition: .3s;
+  z-index: 999;
+  pointer-events: none;
+}
+.toast.show { opacity: 1; transform: none; }
+
+@media (max-width: 800px) {
+  .hero { grid-template-columns: 1fr; padding-top: 40px; text-align: center; }
+  .lead { margin: auto; }
+  .actions, .stats { justify-content: center; }
+  .visual { height: 320px; }
+  .orb { width: 210px; height: 210px; }
+  .orbcore { font-size: 52px; }
+  .cards { grid-template-columns: 1fr 1fr; }
+  .roadmap { grid-template-columns: 1fr 1fr; }
+  .navlinks { display: none; }
+}
+@media (max-width: 520px) {
+  .cards { grid-template-columns: 1fr; }
+  .choices { grid-template-columns: 1fr; }
+  .visual { height: 280px; }
+  .fc1 { right: -5px; }
+  .fc2 { left: -5px; }
+  .stats { gap: 18px; }
+  .stat b { font-size: 21px; }
+  .navbtn { padding: 9px 13px; font-size: 12px; }
+}
+</style>
+</head>
+<body>
+
+<canvas id="bgCanvas"></canvas>
+
+<header class="nav">
+  <div class="wrap" style="display:flex;align-items:center;justify-content:space-between;width:100%">
+    <a class="brand" href="#"><span>CODE</span>ORA<span>.</span></a>
+    <nav class="navlinks">
+      <a href="#paths">المسارات</a>
+      <a href="#start">ابدأ التعلم</a>
+      <a href="#method">طريقة التعلم</a>
+    </nav>
+    <a class="navbtn" href="#start">ابدأ مجاناً ↗</a>
+  </div>
+</header>
+
+<main>
+  <!-- Hero Section -->
+  <section class="wrap hero">
+    <div>
+      <span class="eyebrow"><i class="dot"></i> تعلّم البرمجة بأسلوب مختلف</span>
+      <h1>مش بس تتعلم كود...<br><em>اصنع مستقبلك.</em></h1>
+      <p class="lead">رحلتك من أول سطر كود لحد ما تبني مشاريع حقيقية. اختار اللغة اللي تناسب هدفك، جاوب على كام سؤال، وسيب CODEORA يرتب لك كورس متكامل بدروس مشروحة وأكواد وتحديات عملية.</p>
+      <div class="actions">
+        <a class="primary" href="#start">ابدأ رحلتك الآن ←</a>
+        <a class="secondary" href="#paths">اكتشف المسارات</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>06</b><small>مسارات برمجية</small></div>
+        <div class="stat"><b>18</b><small>درساً مشروحاً</small></div>
+        <div class="stat"><b>∞</b><small>أفكار ومشاريع</small></div>
+      </div>
+    </div>
+    <div class="visual">
+      <div class="orb"><div class="orbcore">{ }</div></div>
+      <div class="floatcard fc1">✦ <b>تعلم بذكاء</b><br><small>خطة على مقاسك</small></div>
+      <div class="floatcard fc2">⌘ <b>مشاريع عملية</b><br><small>حوّل المعرفة لتطبيق</small></div>
+      <div class="floatcard fc3">⚡ <b>LEVEL UP</b></div>
+    </div>
+  </section>
+
+  <!-- [MONETAG] مساحة إعلانية 1 (Banner / Native Banner) -->
+  <div class="wrap">
+    <div class="adslot" id="monetag-top">
+      <strong>مساحة إعلانية (Monetag Banner)</strong>
+      امسح هذا النص وضع كود إعلان البانر أو Native Banner من لوحة تحكم Monetag هنا.
+    </div>
+  </div>
+
+  <!-- Paths Section -->
+  <section class="section wrap" id="paths">
+    <div class="sectionhead">
+      <span class="kicker">اختر بوابتك للعالم الرقمي</span>
+      <h2>كل لغة تفتح لك عالم</h2>
+      <p>اضغط على أي لغة لتبدأ مسارها مباشرة، وتقدر تغيّر مسارك في أي وقت.</p>
+    </div>
+    <div class="cards">
+      <article class="card" onclick="quickPick('Python')"><div class="iconbox">Py</div><h3>Python</h3><p>لغة سهلة كبداية، وممتازة للأتمتة وتحليل البيانات والذكاء الاصطناعي.</p><div class="tags"><span class="tag">مبتدئ</span><span class="tag">ذكاء اصطناعي</span><span class="tag">بيانات</span></div></article>
+      <article class="card" onclick="quickPick('JavaScript')"><div class="iconbox">JS</div><h3>JavaScript</h3><p>خلّي صفحات الويب تفاعلية، وابنِ تطبيقات تعمل على المتصفح والخوادم.</p><div class="tags"><span class="tag">ويب</span><span class="tag">تفاعلي</span><span class="tag">مشاريع</span></div></article>
+      <article class="card" onclick="quickPick('HTML & CSS')"><div class="iconbox">HT</div><h3>HTML & CSS</h3><p>تعلم بناء صفحات الويب وتنسيقها وتصميم واجهات جذابة ومتجاوبة.</p><div class="tags"><span class="tag">تصميم ويب</span><span class="tag">بداية ممتازة</span></div></article>
+      <article class="card" onclick="quickPick('C#')"><div class="iconbox">C#</div><h3>C#</h3><p>اكتشف البرمجة الكائنية وابدأ في بناء تطبيقات وألعاب باستخدام Unity.</p><div class="tags"><span class="tag">ألعاب</span><span class="tag">تطبيقات</span></div></article>
+      <article class="card" onclick="quickPick('Java')"><div class="iconbox">Ja</div><h3>Java</h3><p>لغة قوية لتطبيقات متنوعة، وتساعدك على فهم أساسيات البرمجة بعمق.</p><div class="tags"><span class="tag">تطبيقات</span><span class="tag">OOP</span></div></article>
+      <article class="card" onclick="quickPick('C++')"><div class="iconbox">C++</div><h3>C++</h3><p>تعرف على أساسيات قوية وأداء عالٍ، واستخدمها في مجالات متعددة.</p><div class="tags"><span class="tag">أساسيات عميقة</span><span class="tag">أداء</span></div></article>
+    </div>
+  </section>
+
+  <!-- Wizard & Full Courses Section -->
+  <section class="section wrap" id="start">
+    <div class="sectionhead">
+      <span class="kicker">خطوتك الأولى تبدأ هنا</span>
+      <h2>خلّينا نعرف مستواك</h2>
+      <p>جاوب على الأسئلة عشان نجهز لك نقطة بداية مناسبة وكورس مشروح بالكامل.</p>
+    </div>
+
+    <div class="wizard">
+      <div style="display:flex;justify-content:space-between;gap:10px;align-items:center">
+        <b id="stepTitle">01 / 04 — اختار اللغة</b>
+        <span style="color:var(--muted);font-size:13px" id="stepHint">اختيار المسار</span>
+      </div>
+      <div class="progress"><span id="bar"></span></div>
+
+      <div class="step active" data-step="0">
+        <h3>إيه المجال واللغة اللي حابب تبدأ فيها؟</h3>
+        <div class="choices">
+          <button class="choice" data-group="lang" data-value="Python"><strong>🐍 Python</strong><small>ذكاء اصطناعي، بيانات، وأتمتة</small></button>
+          <button class="choice" data-group="lang" data-value="JavaScript"><strong>🌐 JavaScript</strong><small>مواقع وتطبيقات ويب تفاعلية</small></button>
+          <button class="choice" data-group="lang" data-value="HTML & CSS"><strong>🎨 HTML & CSS</strong><small>تصميم وبناء صفحات المواقع</small></button>
+          <button class="choice" data-group="lang" data-value="C#"><strong>🎮 C#</strong><small>برمجة ألعاب وتطبيقات</small></button>
+          <button class="choice" data-group="lang" data-value="Java"><strong>☕ Java</strong><small>تطبيقات ومفاهيم برمجية</small></button>
+          <button class="choice" data-group="lang" data-value="C++"><strong>⚙️ C++</strong><small>أساسيات قوية وأداء عالٍ</small></button>
+        </div>
+      </div>
+
+      <div class="step" data-step="1">
+        <h3>هل درست برمجة قبل كده؟</h3>
+        <div class="choices">
+          <button class="choice" data-group="experience" data-value="مبتدئ تماماً"><strong>🌱 لا، أول مرة</strong><small>ابدأ معايا من الصفر</small></button>
+          <button class="choice" data-group="experience" data-value="جربت قبل كده"><strong>🧩 جربت شوية</strong><small>عندي فكرة بسيطة</small></button>
+          <button class="choice" data-group="experience" data-value="عندي أساسيات"><strong>🚀 عندي أساسيات</strong><small>عايز أطور مستوايا</small></button>
+        </div>
+      </div>
+
+      <div class="step" data-step="2">
+        <h3>هل أخذت كورس قبل كده؟</h3>
+        <div class="choices">
+          <button class="choice" data-group="course" data-value="لم آخذ كورس"><strong>لا، لسه</strong><small>هتعلم من البداية</small></button>
+          <button class="choice" data-group="course" data-value="كورس على يوتيوب"><strong>📺 كورس يوتيوب</strong><small>اتعلمت من فيديوهات</small></button>
+          <button class="choice" data-group="course" data-value="كورس مدفوع أو منصة"><strong>🎓 كورس أو منصة تعليمية</strong><small>عندي تجربة منظمة</small></button>
+          <button class="choice" data-group="course" data-value="تعلمت بنفسي"><strong>🛠️ تعلم ذاتي</strong><small>من التجربة والبحث</small></button>
+        </div>
+        <input class="field" id="courseName" placeholder="اسم الكورس أو المنصة السابقة (اختياري)">
+      </div>
+
+      <div class="step" data-step="3">
+        <h3>إيه هدفك من تعلم البرمجة؟</h3>
+        <div class="choices">
+          <button class="choice" data-group="goal" data-value="بناء مواقع"><strong>🖥️ أبني مواقع</strong><small>صفحات وتطبيقات ويب</small></button>
+          <button class="choice" data-group="goal" data-value="صناعة ألعاب"><strong>🎮 أصنع ألعاب</strong><small>أحوّل أفكاري لألعاب</small></button>
+          <button class="choice" data-group="goal" data-value="الذكاء الاصطناعي"><strong>🤖 الذكاء الاصطناعي</strong><small>بيانات وتعلم آلي</small></button>
+          <button class="choice" data-group="goal" data-value="فهم البرمجة"><strong>🧠 أفهم البرمجة</strong><small>أبني أساس قوي</small></button>
+        </div>
+      </div>
+
+      <div class="wizardfoot">
+        <button class="secondary" id="back" onclick="move(-1)" disabled>السابق</button>
+        <button class="primary" id="next" onclick="move(1)">التالي ←</button>
+      </div>
+
+      <!-- Course Output Area -->
+      <div class="lessonarea" id="lesson">
+        <div class="eyebrow">✦ مسارك المخصص جاهز</div>
+        <h2 id="welcome" style="margin:14px 0 6px"></h2>
+        <p id="summary" style="color:#b7c1d9"></p>
+
+        <div class="lessonbox">
+          <h3 style="margin-top:0;color:var(--cyan)">خريطة الطريق المقترحة</h3>
+          <div class="roadmap" id="roadmap"></div>
+        </div>
+
+        <h3 style="color:var(--cyan);margin-bottom:6px">دروس الكورس المشروحة</h3>
+        <div class="tabs" id="lessonTabs"></div>
+
+        <div class="lessonbox" id="lessonContent"></div>
+
+        <!-- [MONETAG] مساحة إعلانية وسط الكورس (Native / Banner) -->
+        <div class="adslot" id="monetag-mid" style="margin:22px 0">
+          <strong>مساحة إعلانية داخل الكورس (Monetag)</strong>
+          ضع كود إعلان Native Banner أو Banner من Monetag هنا.
+        </div>
+
+        <div class="lessonbox">
+          <h3 style="margin-top:0;color:var(--cyan)">تحدّي سريع على الدرس الحالي</h3>
+          <p id="challenge"></p>
+          <textarea class="field" id="answer" rows="3" placeholder="اكتب إجابتك أو جرّب كتابة الكود هنا..."></textarea>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+            <button class="primary" onclick="checkAnswer()">تحقق من إجابتي</button>
+            <!-- [MONETAG] رابط مباشر Direct Link: استبدل # برابط Monetag الخاص بك لو حابب تربطه بزر التحميل -->
+            <button class="secondary" onclick="printPlan()">احفظ خطتك PDF</button>
+          </div>
+          <p id="feedback" aria-live="polite" style="margin-top:12px;font-weight:700"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Method Section -->
+  <section class="section wrap" id="method">
+    <div class="sectionhead">
+      <span class="kicker">مشاهدة أقل، تطبيق أكثر</span>
+      <h2>اتعلم. طبّق. ابنِ.</h2>
+      <p>التعلم الحقيقي بيحصل لما تكتب الكود بنفسك وتفهم ليه اشتغل.</p>
+    </div>
+    <div class="cards">
+      <div class="card"><div class="iconbox">01</div><h3>شرح واضح</h3><p>مفاهيم متقسمة لخطوات صغيرة مع تشريح سطر بسطر وأمثلة عملية.</p></div>
+      <div class="card"><div class="iconbox">02</div><h3>أخطاء شائعة وتحديات</h3><p>اعرف الغلطات اللي بيقع فيها المبتدئين واختبر فهمك بعد كل درس.</p></div>
+      <div class="card"><div class="iconbox">03</div><h3>مسار مرن</h3><p>خريطة طريق تتغير حسب خبرتك وهدفك عشان متضيعش وقتك.</p></div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="cta">
+      <span class="kicker">YOUR NEXT CHAPTER STARTS NOW</span>
+      <h2>كل مبرمج بدأ بسطر واحد.</h2>
+      <p>اختار مسارك النهارده، وخلي أول سطر كود هو بداية الحكاية.</p>
+      <a class="primary" href="#start">ابدأ التعلم مجاناً ↑</a>
+    </div>
+    <!-- [MONETAG] مساحة إعلانية 3 أسفل الصفحة -->
+    <div class="adslot" id="monetag-bottom">
+      <strong>مساحة إعلانية سفلية (Monetag)</strong>
+      مكان مخصص لإعلان إضافي دون إزعاج القارئ أثناء الدراسة.
+    </div>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap footerrow">
+    <div class="brand"><span>CODE</span>ORA<span>.</span></div>
+    <div>© 2026 CODEORA — تعلّم واصنع شيئاً مميزاً.</div>
+    <div>المحتوى التعليمي يتطور باستمرار ✦</div>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// Background Particles Canvas
+const canvas = document.getElementById('bgCanvas');
+const ctx = canvas.getContext('2d');
+let particles = [];
+function resizeCanvas() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+window.addEventListener('resize', resizeCanvas);
+resizeCanvas();
+for (let i = 0; i < 45; i++) {
+  particles.push({
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height,
+    vx: (Math.random() - 0.5) * 0.4,
+    vy: (Math.random() - 0.5) * 0.4,
+    r: Math.random() * 2 + 1
+  });
+}
+function animateBg() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  for (let i = 0; i < particles.length; i++) {
+    const p = particles[i];
+    p.x += p.vx;
+    p.y += p.vy;
+    if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+    if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+    ctx.fillStyle = '#54e6df88';
+    ctx.fill();
+    for (let j = i + 1; j < particles.length; j++) {
+      const q = particles[j];
+      const dist = Math.hypot(p.x - q.x, p.y - q.y);
+      if (dist < 130) {
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y);
+        ctx.lineTo(q.x, q.y);
+        ctx.strokeStyle = `rgba(84, 230, 223, ${0.14 * (1 - dist / 130)})`;
+        ctx.stroke();
+      }
+    }
+  }
+  requestAnimationFrame(animateBg);
+}
+animateBg();
+
+// Click Ripple & Neon Sparks
+document.addEventListener('click', (e) => {
+  const btn = e.target.closest('button, .primary, .secondary, .navbtn, .choice, .tabbtn');
+  if (!btn) return;
+  const rect = btn.getBoundingClientRect();
+  const ripple = document.createElement('span');
+  ripple.className = 'ripple';
+  const size = Math.max(rect.width, rect.height);
+  ripple.style.width = ripple.style.height = size + 'px';
+  ripple.style.left = (e.clientX - rect.left - size / 2) + 'px';
+  ripple.style.top = (e.clientY - rect.top - size / 2) + 'px';
+  btn.appendChild(ripple);
+  setTimeout(() => ripple.remove(), 600);
+
+  const colors = ['#54e6df', '#9c7bff', '#ff72b6', '#ffffff'];
+  for (let i = 0; i < 8; i++) {
+    const spark = document.createElement('span');
+    spark.className = 'spark';
+    spark.style.left = e.clientX + 'px';
+    spark.style.top = e.clientY + 'px';
+    spark.style.background = colors[i % colors.length];
+    const angle = (Math.PI * 2 * i) / 8 + Math.random() * 0.4;
+    const dist = 25 + Math.random() * 35;
+    spark.style.setProperty('--dx', Math.cos(angle) * dist + 'px');
+    spark.style.setProperty('--dy', Math.sin(angle) * dist + 'px');
+    document.body.appendChild(spark);
+    setTimeout(() => spark.remove(), 650);
+  }
+});
+
+// Toast Helper
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
+}
+
+// Wizard State
+const answers = { lang: null, experience: null, course: null, goal: null };
+let step = 0;
+let currentLang = null;
+let currentLessonIdx = 0;
+const titles = ['01 / 04 — اختار اللغة', '02 / 04 — خبرتك', '03 / 04 — الكورسات السابقة', '04 / 04 — هدفك'];
+const hints = ['اختيار المسار', 'تقييم المستوى', 'خلفية التعلم', 'تحديد الهدف'];
+
+document.querySelectorAll('.choice').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const g = btn.dataset.group;
+    document.querySelectorAll(`[data-group="${g}"]`).forEach(x => x.classList.remove('selected'));
+    btn.classList.add('selected');
+    answers[g] = btn.dataset.value;
+  });
+});
+
+function quickPick(lang) {
+  answers.lang = lang;
+  document.querySelectorAll('[data-group="lang"]').forEach(x => {
+    x.classList.toggle('selected', x.dataset.value === lang);
+  });
+  step = 0;
+  updateWizardUI();
+  document.getElementById('start').scrollIntoView({ behavior: 'smooth' });
+  toast(`تم اختيار مسار ${lang} — اضغط التالي للمتابعة`);
+}
+
+function updateWizardUI() {
+  document.querySelectorAll('.step').forEach((x, i) => x.classList.toggle('active', i === step));
+  document.getElementById('stepTitle').textContent = titles[step];
+  document.getElementById('stepHint').textContent = hints[step];
+  document.getElementById('bar').style.width = ((step + 1) * 25) + '%';
+  document.getElementById('back').disabled = step === 0;
+  document.getElementById('next').textContent = step === 3 ? 'جهّز مساري ✨' : 'التالي ←';
+}
+
+function move(d) {
+  if (d > 0) {
+    const required = ['lang', 'experience', 'course', 'goal'][step];
+    if (!answers[required]) {
+      toast('اختار إجابة الأول عشان نكمل ✨');
+      return;
+    }
+    if (step === 3) {
+      buildCourse(document.getElementById('courseName').value.trim());
+      return;
+    }
+  }
+  step = Math.max(0, Math.min(3, step + d));
+  updateWizardUI();
+}
+
+// Complete Detailed Courses Database (6 Languages x 3 Lessons Each)
+const courses = {
+  'Python': {
+    why: 'لغة مرنة ومقروءة جداً، مناسبة لتعلم التفكير البرمجي ثم التوسع في الأتمتة والبيانات والذكاء الاصطناعي.',
+    steps: ['المتغيرات وأنواع البيانات', 'الشروط والحلقات', 'الدوال والقوائم', 'مشروع عملي صغير'],
+    lessons: [
+      {
+        title: '1. المتغيرات والطباعة',
+        intro: 'في Python لا تحتاج لكتابة نوع المتغير قبل اسمه؛ اللغة تتعرف عليه تلقائياً. ونستخدم دالة print() لعرض النتائج على الشاشة.',
+        code: `name = "Ahmed"\nage = 15\nscore = 98.5\nis_learning = True\n\nprint("أهلاً يا", name)\nprint("عمرك:", age)`,
+        explain: [
+          'name متغير نصي (String) لأنه موضوع بين علامات اقتباس.',
+          'age عدد صحيح (Integer) و score عدد عشري (Float).',
+          'is_learning قيمة منطقية (Boolean): إما True أو False.',
+          'دالة print() تطبع النصوص والمتغيرات مع إضافة مسافة تلقائية بينها.'
+        ],
+        pitfall: 'نسيان علامات الاقتباس حول النص يجعل Python تظن أنه اسم متغير غير معرّف فتظهر رسالة NameError.',
+        challenge: 'اكتب سطراً يطبع جملة I love Python باستخدام print.',
+        check: (v) => v.includes('print') && v.toLowerCase().includes('python')
+      },
+      {
+        title: '2. الشروط والحلقات',
+        intro: 'تعتمد Python على المسافة البادئة (Indentation) لتحديد الكود التابع للشرط أو الحلقة بدلاً من الأقواس المعقوفة.',
+        code: `grade = 85\n\nif grade >= 90:\n    print("ممتاز")\nelif grade >= 75:\n    print("جيد جداً")\nelse:\n    print("تحتاج لمراجعة")\n\nfor i in range(1, 4):\n    print("المحاولة رقم", i)`,
+        explain: [
+          'if تتحقق من الشرط الأول، وإذا لم يتحقق تنتقل إلى elif ثم else.',
+          'range(1, 4) تنتج الأرقام 1 و 2 و 3 (الرقم الأخير غير داخل).',
+          'النقطتان الرأسيتان (:) ضروريتان في نهاية سطر if و for.'
+        ],
+        pitfall: 'خلط المسافات (Spaces) مع مفتاح Tab داخل نفس الملف يسبب IndentationError؛ اعتمد على 4 مسافات دائماً.',
+        challenge: 'اكتب شرط if يتحقق هل المتغير x أكبر من 10.',
+        check: (v) => v.includes('if') && v.includes('>') && v.includes('10')
+      },
+      {
+        title: '3. الدوال والقوائم',
+        intro: 'الدالة (Function) تمنعك من تكرار نفس الكود، بينما القائمة (List) تجمع عدة عناصر في متغير واحد.',
+        code: `skills = ["Python", "Logic", "Projects"]\n\ndef greet(user):\n    return "مرحباً " + user + "! مهاراتك: " + str(len(skills))\n\nprint(greet("Codeora"))`,
+        explain: [
+          'skills قائمة تبدأ فهرستها من الصفر (skills[0] تساوي "Python").',
+          'def تُعرّف دالة جديدة، و return تعيد النتيجة لاستخدامها لاحقاً.',
+          'len(skills) تحسب عدد العناصر، و str() تحوّل الرقم إلى نص لدمجه.'
+        ],
+        pitfall: 'محاولة جمع نص مع رقم مباشرة مثل "Age: " + 15 تسبب TypeError؛ استخدم str() أو f-string.',
+        challenge: 'ما الكلمة المفتاحية التي نستخدمها لتعريف دالة في Python؟',
+        check: (v) => v.trim().toLowerCase().includes('def')
+      }
+    ]
+  },
+  'JavaScript': {
+    why: 'لغة الويب الأساسية التي تمنح الصفحات تفاعلاً حقيقياً وتعمل في المتصفح والخوادم.',
+    steps: ['المتغيرات والأنواع', 'الدوال والمصفوفات', 'التحكم في الصفحة DOM', 'مشروع تفاعلي'],
+    lessons: [
+      {
+        title: '1. المتغيرات والطباعة',
+        intro: 'في JavaScript الحديثة نستخدم const للقيم التي لا تتغير و let للقيم القابلة للتغيير، ونستخدم console.log لعرض المخرجات.',
+        code: `const platform = "CODEORA";\nlet level = 1;\nlevel = 2;\n\nconsole.log("مرحباً في " + platform);\nconsole.log("المستوى:", level);`,
+        explain: [
+          'const تحمي القيمة من إعادة الإسناد بالخطأ.',
+          'let تسمح بتغيير القيمة لاحقاً مثل عداد النقاط أو المستوى.',
+          'console.log() تعرض النتيجة داخل تبويب Console في أدوات المطور.'
+        ],
+        pitfall: 'استخدام var القديمة يسبب مشاكل في نطاق المتغيرات (Scope)؛ التزم بـ const و let.',
+        challenge: 'اكتب سطراً يستخدم console.log لطباعة كلمة Hello.',
+        check: (v) => v.includes('console.log') && v.toLowerCase().includes('hello')
+      },
+      {
+        title: '2. الدوال والمصفوفات',
+        intro: 'الدوال السهمية (Arrow Functions) تجعل الكود أقصر وأوضح، والمصفوفات توفر أدوات جاهزة مثل map و filter.',
+        code: `const scores = [40, 75, 90, 60];\nconst passed = scores.filter(s => s >= 60);\n\nconst double = (n) => n * 2;\nconsole.log(passed, double(5));`,
+        explain: [
+          'scores.filter() تنشئ مصفوفة جديدة تحتوي فقط على الدرجات التي تحقق الشرط.',
+          'double دالة سهمية تستقبل n وتُرجع ضعفه مباشرة.'
+        ],
+        pitfall: 'نسيان return عند استخدام أقواس معقوفة {} داخل الدالة السهمية يجعل النتيجة undefined.',
+        challenge: 'أي دالة مصفوفة نستخدمها لتصفية العناصر حسب شرط؟',
+        check: (v) => v.toLowerCase().includes('filter')
+      },
+      {
+        title: '3. التحكم في الصفحة (DOM)',
+        intro: 'تسمح لك JavaScript بالتقاط أي عنصر HTML وتغيير نصه أو شكله عند ضغط المستخدم.',
+        code: `const btn = document.querySelector("#myBtn");\nbtn.addEventListener("click", () => {\n  btn.textContent = "تم الضغط!";\n});`,
+        explain: [
+          'querySelector("#myBtn") يبحث عن العنصر الذي يحمل المعرّف myBtn.',
+          'addEventListener ينتظر حدث النقر (click) لينفذ الدالة المرفقة.',
+          'textContent تغير النص الظاهر داخل الزر بأمان.'
+        ],
+        pitfall: 'تشغيل السكربت في أعلى الصفحة قبل تحميل العناصر يرجع null؛ ضع <script> قبل </body>.',
+        challenge: 'ما اسم الدالة التي تستمع لنقرات المستخدم على عنصر؟',
+        check: (v) => v.toLowerCase().includes('addeventlistener')
+      }
+    ]
+  },
+  'HTML & CSS': {
+    why: 'أساس بناء أي موقع ويب: HTML تحدد الهيكل والمحتوى، و CSS تتحكم في الألوان والخطوط والتخطيط.',
+    steps: ['هيكل HTML الدلالي', 'الألوان ونموذج الصندوق', 'Flexbox و Grid', 'التصميم المتجاوب'],
+    lessons: [
+      {
+        title: '1. هيكل HTML الدلالي',
+        intro: 'الصفحة الاحترافية تُبنى بوسوم واضحة تصف وظيفة كل جزء مثل header و main و section و footer.',
+        code: `<!DOCTYPE html>\n<html lang="ar" dir="rtl">\n<head>\n  <meta charset="UTF-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1">\n  <title>موقعي</title>\n</head>\n<body>\n  <header><h1>أهلاً بالعالم</h1></header>\n  <main><p>أول صفحة ويب لي!</p></main>\n</body>\n</html>`,
+        explain: [
+          'dir="rtl" يضبط اتجاه الصفحة للغة العربية من اليمين لليسار.',
+          'وسم viewport ضروري لكي يظهر الموقع بحجمه الطبيعي على الموبايل.',
+          'h1 عنوان رئيسي و p فقرة نصية.'
+        ],
+        pitfall: 'نسيان وسم viewport يجعل الصفحة تظهر مصغّرة جداً على شاشات الهواتف.',
+        challenge: 'ما الوسم المستخدم لكتابة العنوان الرئيسي في HTML؟',
+        check: (v) => v.toLowerCase().includes('h1')
+      },
+      {
+        title: '2. نموذج الصندوق والتنسيق',
+        intro: 'كل عنصر في الصفحة عبارة عن صندوق يتكون من محتوى وحشوة داخلية (padding) وإطار (border) وهامش خارجي (margin).',
+        code: `* { box-sizing: border-box; }\n.card {\n  background: #151d34;\n  color: #f5f7ff;\n  padding: 20px;\n  margin: 16px auto;\n  border-radius: 14px;\n}`,
+        explain: [
+          'box-sizing: border-box يمنع padding من زيادة عرض العنصر خارج حدوده.',
+          'margin: 16px auto يوسّط العنصر أفقياً داخل الحاوية.',
+          'border-radius يصنع زوايا دائرية ناعمة.'
+        ],
+        pitfall: 'استخدام padding كبير مع width ثابت بدون border-box يسبب خروج العنصر عن الشاشة.',
+        challenge: 'أي خاصية CSS تضبط المسافة الداخلية حول محتوى العنصر؟',
+        check: (v) => v.toLowerCase().includes('padding')
+      },
+      {
+        title: '3. Flexbox والتصميم المتجاوب',
+        intro: 'استخدم Flexbox لترتيب العناصر في صف أو عمود بسهولة، واستخدم @media لتعديل الشكل على الموبايل.',
+        code: `.row {\n  display: flex;\n  gap: 16px;\n  justify-content: space-between;\n}\n@media (max-width: 600px) {\n  .row { flex-direction: column; }\n}`,
+        explain: [
+          'display: flex يحوّل العناصر الأبناء إلى صف مرن.',
+          'gap تضيف مسافة موحّدة بين العناصر دون الحاجة لهوامش متكررة.',
+          '@media تغير الترتيب لعمودي عندما يقل عرض الشاشة عن 600px.'
+        ],
+        pitfall: 'وضع أبعاد ثابتة كبيرة بالبكسل مثل width: 900px يكسر التصميم على الهواتف.',
+        challenge: 'ما قيمة خاصية display لتفعيل Flexbox؟',
+        check: (v) => v.toLowerCase().includes('flex')
+      }
+    ]
+  },
+  'C#': {
+    why: 'لغة قوية ومنظمة تُستخدم في بناء تطبيقات سطح المكتب والويب وألعاب Unity.',
+    steps: ['الأنواع والمتغيرات', 'الشروط والحلقات', 'الكلاسات و OOP', 'تطوير الألعاب'],
+    lessons: [
+      {
+        title: '1. الأنواع الصارمة والطباعة',
+        intro: 'C# لغة صارمة النوع (Strongly Typed)، ما يعني أنك تحدد نوع كل متغير قبل استخدامه فتقل الأخطاء.',
+        code: `using System;\n\nclass Program {\n  static void Main() {\n    string player = "Ahmed";\n    int hp = 100;\n    Console.WriteLine($"Player: {player}, HP: {hp}");\n  }\n}`,
+        explain: [
+          'Console.WriteLine تطبع سطراً كاملاً في نافذة المخرجات.',
+          'علامة $ قبل النص تسمح بدمج المتغيرات داخل أقواس معقوفة {}.',
+          'Main هي نقطة البداية التي يبدأ عندها تشغيل البرنامج.'
+        ],
+        pitfall: 'نسيان الفاصلة المنقوطة (;) في نهاية أي جملة يوقف الترجمة (Compile Error).',
+        challenge: 'أي نوع بيانات نستخدمه في C# لتخزين عدد صحيح؟',
+        check: (v) => v.toLowerCase().includes('int')
+      },
+      {
+        title: '2. الكلاسات والكائنات (OOP)',
+        intro: 'في البرمجة الكائنية تصف الكائنات عبر class يجمع البيانات والوظائف معاً.',
+        code: `class Player {\n  public string Name { get; set; }\n  public int Score { get; private set; }\n\n  public void AddPoints(int pts) {\n    Score += pts;\n  }\n}`,
+        explain: [
+          'Properties ({ get; set; }) تنظم قراءة وتعديل بيانات الكائن.',
+          'private set تمنع تعديل النتيجة من خارج الكلاس إلا عبر AddPoints.'
+        ],
+        pitfall: 'استخدام كائن قيمته null يؤدي إلى NullReferenceException أثناء التشغيل.',
+        challenge: 'ما الكلمة المفتاحية التي تمنع تعديل الخاصية من خارج الكلاس؟',
+        check: (v) => v.toLowerCase().includes('private')
+      },
+      {
+        title: '3. القوائم وحلقة foreach',
+        intro: 'عند التعامل مع مجموعة أعداء أو عناصر في لعبة، استخدم List مع حلقة foreach لمرور نظيف وسريع.',
+        code: `using System.Collections.Generic;\n\nvar items = new List<string> { "Sword", "Shield" };\nforeach (var item in items) {\n  Console.WriteLine(item);\n}`,
+        explain: [
+          'List<string> قائمة مرنة يمكن إضافة أو حذف عناصر منها أثناء التشغيل.',
+          'foreach تمر على كل عنصر بدون الحاجة لإدارة عدّاد يدوياً.'
+        ],
+        pitfall: 'حذف عنصر من القائمة أثناء المرور عليها بـ foreach يسبب خطأ وقت التشغيل.',
+        challenge: 'ما اسم الحلقة المخصصة للمرور على كل عنصر في قائمة؟',
+        check: (v) => v.toLowerCase().includes('foreach')
+      }
+    ]
+  },
+  'Java': {
+    why: 'لغة راسخة وممتازة لبناء الأنظمة الكبيرة وتطبيقات Android وفهم مبادئ OOP بعمق.',
+    steps: ['بنية الكلاس و main', 'الأنواع والشروط', 'OOP والمجموعات', 'معالجة الأخطاء'],
+    lessons: [
+      {
+        title: '1. نقطة البداية والطباعة',
+        intro: 'كل برنامج Java يعيش داخل class وتبدأ رحلته من الدالة main.',
+        code: `public class Main {\n  public static void main(String[] args) {\n    String name = "CODEORA";\n    int version = 2;\n    System.out.println(name + " v" + version);\n  }\n}`,
+        explain: [
+          'System.out.println تطبع النص وتنتقل لسطر جديد.',
+          'String تبدأ بحرف كبير لأنها كلاس، بينما int نوع بدائي بحرف صغير.'
+        ],
+        pitfall: 'يجب أن يطابق اسم الملف اسم الـ public class تماماً (مثلاً Main.java).',
+        challenge: 'ما اسم دالة البداية الإلزامية في كل برنامج Java؟',
+        check: (v) => v.toLowerCase().includes('main')
+      },
+      {
+        title: '2. مبادئ OOP الأساسية',
+        intro: 'الوراثة والتغليف وتعدد الأشكال تساعدك على بناء برامج قابلة للتوسع والصيانة.',
+        code: `class Animal {\n  void speak() { System.out.println("Sound"); }\n}\nclass Dog extends Animal {\n  @Override\n  void speak() { System.out.println("Woof!"); }\n}`,
+        explain: [
+          'extends تعني أن كلاس Dog يرث خصائص ودوال Animal.',
+          '@Override تعيد تعريف سلوك الدالة الموروثة بشكل مخصص.'
+        ],
+        pitfall: 'مقارنة النصوص بـ == تقارن مكانها في الذاكرة؛ استخدم .equals() لمقارنة محتواها.',
+        challenge: 'ما الدالة الصحيحة لمقارنة محتوى نصين في Java؟',
+        check: (v) => v.toLowerCase().includes('equals')
+      },
+      {
+        title: '3. التعامل مع الأخطاء',
+        intro: 'استخدم try / catch لمنع تعطل البرنامج بالكامل عند حدوث خطأ غير متوقع.',
+        code: `try {\n  int result = 10 / 0;\n  System.out.println(result);\n} catch (ArithmeticException e) {\n  System.out.println("لا يمكن القسمة على صفر!");\n}`,
+        explain: [
+          'try تحتوي الكود الذي قد يسبب خطأ.',
+          'catch تلتقط الخطأ وتعرض رسالة مفهومة للمستخدم بدلاً من انهيار البرنامج.'
+        ],
+        pitfall: 'ترك بلوك catch فارغاً يخفي الأخطاء ويجعل تصحيحها صعباً جداً.',
+        challenge: 'ما الكلمتان اللتان تحيطان بالكود المعرّض للخطأ ومعالجته؟',
+        check: (v) => v.toLowerCase().includes('try') && v.toLowerCase().includes('catch')
+      }
+    ]
+  },
+  'C++': {
+    why: 'لغة عالية الأداء تمنحك فهماً عميقاً لكيفية عمل الذاكرة والمعالج.',
+    steps: ['الإدخال والإخراج', 'المراجع والمؤشرات', 'الحاويات والدوال', 'تحسين الأداء'],
+    lessons: [
+      {
+        title: '1. الإدخال والإخراج',
+        intro: 'تستخدم C++ مكتبة iostream للتعامل مع الطباعة (cout) وقراءة المدخلات (cin).',
+        code: `#include <iostream>\nusing namespace std;\n\nint main() {\n  string name = "Ahmed";\n  cout << "Hello " << name << endl;\n  return 0;\n}`,
+        explain: [
+          '#include <iostream> تضيف أدوات الإدخال والإخراج.',
+          'cout << ترسل البيانات إلى الشاشة و endl تنهي السطر.',
+          'return 0 تخبر نظام التشغيل أن البرنامج انتهى بنجاح.'
+        ],
+        pitfall: 'نسيان علامة << أو خلطها مع >> الخاصة بـ cin يسبب خطأ ترجمة.',
+        challenge: 'ما الكائن المستخدم للطباعة على الشاشة في C++؟',
+        check: (v) => v.toLowerCase().includes('cout')
+      },
+      {
+        title: '2. المراجع والمؤشرات',
+        intro: 'المؤشر (Pointer) يحفظ عنوان متغير في الذاكرة، والمرجع (Reference) هو اسم بديل لنفس المتغير.',
+        code: `int x = 10;\nint& ref = x;\nint* ptr = &x;\n\nref = 20;\ncout << *ptr << endl; // 20`,
+        explain: [
+          '&x تجلب عنوان المتغير x في الذاكرة.',
+          '*ptr تقرأ القيمة المخزنة في ذلك العنوان.',
+          'تغيير ref يغير x نفسه لأنهما يشيران لنفس المكان.'
+        ],
+        pitfall: 'استخدام مؤشر غير مهيّأ (Uninitialized) قد يقرأ ذاكرة عشوائية أو يعطل البرنامج.',
+        challenge: 'أي رمز نستخدمه للحصول على عنوان متغير في الذاكرة؟',
+        check: (v) => v.includes('&')
+      },
+      {
+        title: '3. حاوية std::vector',
+        intro: 'في C++ الحديثة استخدم std::vector بدلاً من المصفوفات الخام لأنها آمنة وقابلة للتمدد.',
+        code: `#include <vector>\n#include <iostream>\n\nint main() {\n  std::vector<int> nums = {1, 2, 3};\n  nums.push_back(4);\n  std::cout << nums.size();\n}`,
+        explain: [
+          'push_back تضيف عنصراً جديداً في نهاية الـ vector تلقائياً.',
+          'size() تُرجع عدد العناصر الحالية بأمان.'
+        ],
+        pitfall: 'تجاوز حدود الـ vector عبر nums[10] لا يُطلق تنبيهاً؛ استخدم nums.at(10) للحماية.',
+        challenge: 'ما الدالة التي تضيف عنصراً جديداً في نهاية vector؟',
+        check: (v) => v.toLowerCase().includes('push_back')
+      }
+    ]
+  }
+};
+
+function buildCourse(courseName) {
+  currentLang = answers.lang;
+  currentLessonIdx = 0;
+  const c = courses[currentLang];
+  document.getElementById('welcome').textContent = `أهلاً بك في مسار ${currentLang} 🚀`;
+  const extra = courseName ? ` (مع الاستفادة من تجربتك في: ${courseName})` : '';
+  document.getElementById('summary').textContent =
+    `مستواك: ${answers.experience} • خلفيتك: ${answers.course}${extra} • هدفك: ${answers.goal}. ${c.why}`;
+
+  document.getElementById('roadmap').innerHTML = c.steps.map((s, i) =>
+    `<div class="road"><b>0${i + 1}</b><p>${s}</p></div>`
+  ).join('');
+
+  renderLessonTabs();
+  renderLesson(0);
+  const lessonEl = document.getElementById('lesson');
+  lessonEl.classList.add('show');
+  lessonEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function renderLessonTabs() {
+  const c = courses[currentLang];
+  document.getElementById('lessonTabs').innerHTML = c.lessons.map((l, i) =>
+    `<button class="tabbtn ${i === currentLessonIdx ? 'active' : ''}" onclick="renderLesson(${i})">${l.title}</button>`
+  ).join('');
+}
+
+function renderLesson(idx) {
+  currentLessonIdx = idx;
+  const l = courses[currentLang].lessons[idx];
+  document.querySelectorAll('.tabbtn').forEach((b, i) => b.classList.toggle('active', i === idx));
+
+  document.getElementById('lessonContent').innerHTML = `
+    <h3 style="margin-top:0;color:var(--cyan)">${l.title}</h3>
+    <p style="color:#d6def5;line-height:1.95">${l.intro}</p>
+    <div class="codewrap">
+      <button class="copybtn" onclick="copyCurrentCode()">نسخ الكود</button>
+      <pre class="code" id="currentCode">${escapeHtml(l.code)}</pre>
+    </div>
+    <h4 style="color:#fff;margin:16px 0 8px">تشريح الكود سطر بسطر:</h4>
+    <ul class="explainlist">
+      ${l.explain.map(item => `<li>${item}</li>`).join('')}
+    </ul>
+    <div class="pitfall">
+      <strong>⚠️ خطأ شائع للمبتدئين:</strong>
+      ${l.pitfall}
+    </div>
+  `;
+
+  document.getElementById('challenge').textContent = l.challenge;
+  document.getElementById('answer').value = '';
+  document.getElementById('feedback').textContent = '';
+}
+
+function escapeHtml(text) {
+  return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+function copyCurrentCode() {
+  const text = courses[currentLang].lessons[currentLessonIdx].code;
+  navigator.clipboard.writeText(text).then(() => toast('تم نسخ الكود بنجاح ✅'));
+}
+
+function checkAnswer() {
+  const val = document.getElementById('answer').value.trim();
+  const fb = document.getElementById('feedback');
+  if (!val) {
+    fb.style.color = 'var(--amber)';
+    fb.textContent = 'اكتب إجابتك الأول قبل التحقق.';
+    return;
+  }
+  const ok = courses[currentLang].lessons[currentLessonIdx].check(val);
+  if (ok) {
+    fb.style.color = 'var(--green)';
+    fb.textContent = 'ممتاز! إجابتك صحيحة تماماً، تقدر تنتقل للدرس اللي بعده 👏';
+    toast('إجابة صحيحة! أحسنت 🔥');
+  } else {
+    fb.style.color = 'var(--amber)';
+    fb.textContent = 'قريب جداً! راجع شرح الكود أعلاه وحاول تاني.';
+  }
+}
+
+function printPlan() {
+  // [MONETAG] Direct Link: لو عايز تفتح إعلان Direct Link عند الضغط، احذف علامتي // من السطر التالي وضع رابطك:
+  // window.open('ضع_رابط_MONETAG_DIRECT_LINK_هنا', '_blank');
+  window.print();
+}
+</script>
+</body>
+</html>
