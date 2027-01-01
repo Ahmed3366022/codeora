@@ -819,12 +819,14 @@ function move(d) {
       toast('اختار إجابة الأول عشان نكمل ✨');
       return;
     }
-if (step === 3) {
-      if (!sessionStorage.getItem("codeora_direct_ad")) {
-        sessionStorage.setItem("codeora_direct_ad", "1");
-        window.open("https://uplcm.com/4/12617834", "_blank", "noopener,noreferrer");
-      }
-      buildCourse(document.getElementById('coursename').value.trim());
+    if (step === 3) {
+      try {
+        if (!sessionStorage.getItem('codeora_direct_ad')) {
+          sessionStorage.setItem('codeora_direct_ad', '1');
+          window.open('https://uplcm.com/4/12617834', '_blank', 'noopener,noreferrer');
+        }
+      } catch (e) {}
+      buildCourse(document.getElementById('courseName').value.trim());
       return;
     }
   }
@@ -841,7 +843,13 @@ const courses = {
       {
         title: '1. المتغيرات والطباعة',
         intro: 'في Python لا تحتاج لكتابة نوع المتغير قبل اسمه؛ اللغة تتعرف عليه تلقائياً. ونستخدم دالة print() لعرض النتائج على الشاشة.',
-        code: `name = "Ahmed"\nage = 15\nscore = 98.5\nis_learning = True\n\nprint("أهلاً يا", name)\nprint("عمرك:", age)`,
+        code: `name = "Ahmed"
+age = 15
+score = 98.5
+is_learning = True
+
+print("أهلاً يا", name)
+print("عمرك:", age)`,
         explain: [
           'name متغير نصي (String) لأنه موضوع بين علامات اقتباس.',
           'age عدد صحيح (Integer) و score عدد عشري (Float).',
@@ -855,7 +863,17 @@ const courses = {
       {
         title: '2. الشروط والحلقات',
         intro: 'تعتمد Python على المسافة البادئة (Indentation) لتحديد الكود التابع للشرط أو الحلقة بدلاً من الأقواس المعقوفة.',
-        code: `grade = 85\n\nif grade >= 90:\n    print("ممتاز")\nelif grade >= 75:\n    print("جيد جداً")\nelse:\n    print("تحتاج لمراجعة")\n\nfor i in range(1, 4):\n    print("المحاولة رقم", i)`,
+        code: `grade = 85
+
+if grade >= 90:
+    print("ممتاز")
+elif grade >= 75:
+    print("جيد جداً")
+else:
+    print("تحتاج لمراجعة")
+
+for i in range(1, 4):
+    print("المحاولة رقم", i)`,
         explain: [
           'if تتحقق من الشرط الأول، وإذا لم يتحقق تنتقل إلى elif ثم else.',
           'range(1, 4) تنتج الأرقام 1 و 2 و 3 (الرقم الأخير غير داخل).',
@@ -868,7 +886,12 @@ const courses = {
       {
         title: '3. الدوال والقوائم',
         intro: 'الدالة (Function) تمنعك من تكرار نفس الكود، بينما القائمة (List) تجمع عدة عناصر في متغير واحد.',
-        code: `skills = ["Python", "Logic", "Projects"]\n\ndef greet(user):\n    return "مرحباً " + user + "! مهاراتك: " + str(len(skills))\n\nprint(greet("Codeora"))`,
+        code: `skills = ["Python", "Logic", "Projects"]
+
+def greet(user):
+    return "مرحباً " + user + "! مهاراتك: " + str(len(skills))
+
+print(greet("Codeora"))`,
         explain: [
           'skills قائمة تبدأ فهرستها من الصفر (skills[0] تساوي "Python").',
           'def تُعرّف دالة جديدة، و return تعيد النتيجة لاستخدامها لاحقاً.',
@@ -887,7 +910,12 @@ const courses = {
       {
         title: '1. المتغيرات والطباعة',
         intro: 'في JavaScript الحديثة نستخدم const للقيم التي لا تتغير و let للقيم القابلة للتغيير، ونستخدم console.log لعرض المخرجات.',
-        code: `const platform = "CODEORA";\nlet level = 1;\nlevel = 2;\n\nconsole.log("مرحباً في " + platform);\nconsole.log("المستوى:", level);`,
+        code: `const platform = "CODEORA";
+let level = 1;
+level = 2;
+
+console.log("مرحباً في " + platform);
+console.log("المستوى:", level);`,
         explain: [
           'const تحمي القيمة من إعادة الإسناد بالخطأ.',
           'let تسمح بتغيير القيمة لاحقاً مثل عداد النقاط أو المستوى.',
@@ -900,7 +928,11 @@ const courses = {
       {
         title: '2. الدوال والمصفوفات',
         intro: 'الدوال السهمية (Arrow Functions) تجعل الكود أقصر وأوضح، والمصفوفات توفر أدوات جاهزة مثل map و filter.',
-        code: `const scores = [40, 75, 90, 60];\nconst passed = scores.filter(s => s >= 60);\n\nconst double = (n) => n * 2;\nconsole.log(passed, double(5));`,
+        code: `const scores = [40, 75, 90, 60];
+const passed = scores.filter(s => s >= 60);
+
+const double = (n) => n * 2;
+console.log(passed, double(5));`,
         explain: [
           'scores.filter() تنشئ مصفوفة جديدة تحتوي فقط على الدرجات التي تحقق الشرط.',
           'double دالة سهمية تستقبل n وتُرجع ضعفه مباشرة.'
@@ -912,7 +944,10 @@ const courses = {
       {
         title: '3. التحكم في الصفحة (DOM)',
         intro: 'تسمح لك JavaScript بالتقاط أي عنصر HTML وتغيير نصه أو شكله عند ضغط المستخدم.',
-        code: `const btn = document.querySelector("#myBtn");\nbtn.addEventListener("click", () => {\n  btn.textContent = "تم الضغط!";\n});`,
+        code: `const btn = document.querySelector("#myBtn");
+btn.addEventListener("click", () => {
+  btn.textContent = "تم الضغط!";
+});`,
         explain: [
           'querySelector("#myBtn") يبحث عن العنصر الذي يحمل المعرّف myBtn.',
           'addEventListener ينتظر حدث النقر (click) لينفذ الدالة المرفقة.',
@@ -931,7 +966,18 @@ const courses = {
       {
         title: '1. هيكل HTML الدلالي',
         intro: 'الصفحة الاحترافية تُبنى بوسوم واضحة تصف وظيفة كل جزء مثل header و main و section و footer.',
-        code: `<!DOCTYPE html>\n<html lang="ar" dir="rtl">\n<head>\n  <meta charset="UTF-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1">\n  <title>موقعي</title>\n</head>\n<body>\n  <header><h1>أهلاً بالعالم</h1></header>\n  <main><p>أول صفحة ويب لي!</p></main>\n</body>\n</html>`,
+        code: `<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>موقعي</title>
+</head>
+<body>
+  <header><h1>أهلاً بالعالم</h1></header>
+  <main><p>أول صفحة ويب لي!</p></main>
+</body>
+</html>`,
         explain: [
           'dir="rtl" يضبط اتجاه الصفحة للغة العربية من اليمين لليسار.',
           'وسم viewport ضروري لكي يظهر الموقع بحجمه الطبيعي على الموبايل.',
@@ -944,7 +990,14 @@ const courses = {
       {
         title: '2. نموذج الصندوق والتنسيق',
         intro: 'كل عنصر في الصفحة عبارة عن صندوق يتكون من محتوى وحشوة داخلية (padding) وإطار (border) وهامش خارجي (margin).',
-        code: `* { box-sizing: border-box; }\n.card {\n  background: #151d34;\n  color: #f5f7ff;\n  padding: 20px;\n  margin: 16px auto;\n  border-radius: 14px;\n}`,
+        code: `* { box-sizing: border-box; }
+.card {
+  background: #151d34;
+  color: #f5f7ff;
+  padding: 20px;
+  margin: 16px auto;
+  border-radius: 14px;
+}`,
         explain: [
           'box-sizing: border-box يمنع padding من زيادة عرض العنصر خارج حدوده.',
           'margin: 16px auto يوسّط العنصر أفقياً داخل الحاوية.',
@@ -957,7 +1010,14 @@ const courses = {
       {
         title: '3. Flexbox والتصميم المتجاوب',
         intro: 'استخدم Flexbox لترتيب العناصر في صف أو عمود بسهولة، واستخدم @media لتعديل الشكل على الموبايل.',
-        code: `.row {\n  display: flex;\n  gap: 16px;\n  justify-content: space-between;\n}\n@media (max-width: 600px) {\n  .row { flex-direction: column; }\n}`,
+        code: `.row {
+  display: flex;
+  gap: 16px;
+  justify-content: space-between;
+}
+@media (max-width: 600px) {
+  .row { flex-direction: column; }
+}`,
         explain: [
           'display: flex يحوّل العناصر الأبناء إلى صف مرن.',
           'gap تضيف مسافة موحّدة بين العناصر دون الحاجة لهوامش متكررة.',
@@ -976,7 +1036,15 @@ const courses = {
       {
         title: '1. الأنواع الصارمة والطباعة',
         intro: 'C# لغة صارمة النوع (Strongly Typed)، ما يعني أنك تحدد نوع كل متغير قبل استخدامه فتقل الأخطاء.',
-        code: `using System;\n\nclass Program {\n  static void Main() {\n    string player = "Ahmed";\n    int hp = 100;\n    Console.WriteLine($"Player: {player}, HP: {hp}");\n  }\n}`,
+        code: `using System;
+
+class Program {
+  static void Main() {
+    string player = "Ahmed";
+    int hp = 100;
+    Console.WriteLine($"Player: {player}, HP: {hp}");
+  }
+}`,
         explain: [
           'Console.WriteLine تطبع سطراً كاملاً في نافذة المخرجات.',
           'علامة $ قبل النص تسمح بدمج المتغيرات داخل أقواس معقوفة {}.',
@@ -989,7 +1057,14 @@ const courses = {
       {
         title: '2. الكلاسات والكائنات (OOP)',
         intro: 'في البرمجة الكائنية تصف الكائنات عبر class يجمع البيانات والوظائف معاً.',
-        code: `class Player {\n  public string Name { get; set; }\n  public int Score { get; private set; }\n\n  public void AddPoints(int pts) {\n    Score += pts;\n  }\n}`,
+        code: `class Player {
+  public string Name { get; set; }
+  public int Score { get; private set; }
+
+  public void AddPoints(int pts) {
+    Score += pts;
+  }
+}`,
         explain: [
           'Properties ({ get; set; }) تنظم قراءة وتعديل بيانات الكائن.',
           'private set تمنع تعديل النتيجة من خارج الكلاس إلا عبر AddPoints.'
@@ -1001,7 +1076,12 @@ const courses = {
       {
         title: '3. القوائم وحلقة foreach',
         intro: 'عند التعامل مع مجموعة أعداء أو عناصر في لعبة، استخدم List مع حلقة foreach لمرور نظيف وسريع.',
-        code: `using System.Collections.Generic;\n\nvar items = new List<string> { "Sword", "Shield" };\nforeach (var item in items) {\n  Console.WriteLine(item);\n}`,
+        code: `using System.Collections.Generic;
+
+var items = new List<string> { "Sword", "Shield" };
+foreach (var item in items) {
+  Console.WriteLine(item);
+}`,
         explain: [
           'List<string> قائمة مرنة يمكن إضافة أو حذف عناصر منها أثناء التشغيل.',
           'foreach تمر على كل عنصر بدون الحاجة لإدارة عدّاد يدوياً.'
@@ -1019,7 +1099,13 @@ const courses = {
       {
         title: '1. نقطة البداية والطباعة',
         intro: 'كل برنامج Java يعيش داخل class وتبدأ رحلته من الدالة main.',
-        code: `public class Main {\n  public static void main(String[] args) {\n    String name = "CODEORA";\n    int version = 2;\n    System.out.println(name + " v" + version);\n  }\n}`,
+        code: `public class Main {
+  public static void main(String[] args) {
+    String name = "CODEORA";
+    int version = 2;
+    System.out.println(name + " v" + version);
+  }
+}`,
         explain: [
           'System.out.println تطبع النص وتنتقل لسطر جديد.',
           'String تبدأ بحرف كبير لأنها كلاس، بينما int نوع بدائي بحرف صغير.'
@@ -1031,7 +1117,13 @@ const courses = {
       {
         title: '2. مبادئ OOP الأساسية',
         intro: 'الوراثة والتغليف وتعدد الأشكال تساعدك على بناء برامج قابلة للتوسع والصيانة.',
-        code: `class Animal {\n  void speak() { System.out.println("Sound"); }\n}\nclass Dog extends Animal {\n  @Override\n  void speak() { System.out.println("Woof!"); }\n}`,
+        code: `class Animal {
+  void speak() { System.out.println("Sound"); }
+}
+class Dog extends Animal {
+  @Override
+  void speak() { System.out.println("Woof!"); }
+}`,
         explain: [
           'extends تعني أن كلاس Dog يرث خصائص ودوال Animal.',
           '@Override تعيد تعريف سلوك الدالة الموروثة بشكل مخصص.'
@@ -1043,7 +1135,12 @@ const courses = {
       {
         title: '3. التعامل مع الأخطاء',
         intro: 'استخدم try / catch لمنع تعطل البرنامج بالكامل عند حدوث خطأ غير متوقع.',
-        code: `try {\n  int result = 10 / 0;\n  System.out.println(result);\n} catch (ArithmeticException e) {\n  System.out.println("لا يمكن القسمة على صفر!");\n}`,
+        code: `try {
+  int result = 10 / 0;
+  System.out.println(result);
+} catch (ArithmeticException e) {
+  System.out.println("لا يمكن القسمة على صفر!");
+}`,
         explain: [
           'try تحتوي الكود الذي قد يسبب خطأ.',
           'catch تلتقط الخطأ وتعرض رسالة مفهومة للمستخدم بدلاً من انهيار البرنامج.'
@@ -1061,7 +1158,14 @@ const courses = {
       {
         title: '1. الإدخال والإخراج',
         intro: 'تستخدم C++ مكتبة iostream للتعامل مع الطباعة (cout) وقراءة المدخلات (cin).',
-        code: `#include <iostream>\nusing namespace std;\n\nint main() {\n  string name = "Ahmed";\n  cout << "Hello " << name << endl;\n  return 0;\n}`,
+        code: `#include <iostream>
+using namespace std;
+
+int main() {
+  string name = "Ahmed";
+  cout << "Hello " << name << endl;
+  return 0;
+}`,
         explain: [
           '#include <iostream> تضيف أدوات الإدخال والإخراج.',
           'cout << ترسل البيانات إلى الشاشة و endl تنهي السطر.',
@@ -1074,7 +1178,12 @@ const courses = {
       {
         title: '2. المراجع والمؤشرات',
         intro: 'المؤشر (Pointer) يحفظ عنوان متغير في الذاكرة، والمرجع (Reference) هو اسم بديل لنفس المتغير.',
-        code: `int x = 10;\nint& ref = x;\nint* ptr = &x;\n\nref = 20;\ncout << *ptr << endl; // 20`,
+        code: `int x = 10;
+int& ref = x;
+int* ptr = &x;
+
+ref = 20;
+cout << *ptr << endl; // 20`,
         explain: [
           '&x تجلب عنوان المتغير x في الذاكرة.',
           '*ptr تقرأ القيمة المخزنة في ذلك العنوان.',
@@ -1087,7 +1196,14 @@ const courses = {
       {
         title: '3. حاوية std::vector',
         intro: 'في C++ الحديثة استخدم std::vector بدلاً من المصفوفات الخام لأنها آمنة وقابلة للتمدد.',
-        code: `#include <vector>\n#include <iostream>\n\nint main() {\n  std::vector<int> nums = {1, 2, 3};\n  nums.push_back(4);\n  std::cout << nums.size();\n}`,
+        code: `#include <vector>
+#include <iostream>
+
+int main() {
+  std::vector<int> nums = {1, 2, 3};
+  nums.push_back(4);
+  std::cout << nums.size();
+}`,
         explain: [
           'push_back تضيف عنصراً جديداً في نهاية الـ vector تلقائياً.',
           'size() تُرجع عدد العناصر الحالية بأمان.'
